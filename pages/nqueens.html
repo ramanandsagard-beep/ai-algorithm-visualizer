@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="N-Queens Solver using Backtracking with step-by-step visualization">
+  <title>N-Queens Solver — AI Algorithm Visualizer</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">
+        <div class="logo-icon">🧠</div>
+        <span class="logo-text">AI Visualizer</span>
+      </a>
+      <button class="menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="eight-puzzle.html">8-Puzzle</a>
+        <a href="nqueens.html" class="active">N-Queens</a>
+        <a href="cryptarithmetic.html">Cryptarithmetic</a>
+        <a href="sudoku.html">Sudoku</a>
+        <a href="tictactoe.html">Tic-Tac-Toe</a>
+        <a href="agent-info.html">Agent Info</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <a href="../index.html" class="back-link">← Back to Dashboard</a>
+      <h1>👑 N-Queens Solver</h1>
+      <p>Click on cells to place queens, then click Solve to check if a valid solution exists. Or just click Solve for a full auto-solve.</p>
+    </div>
+
+    <div class="controls-bar">
+      <select id="n-select">
+        <option value="4">4 Queens</option>
+        <option value="5">5 Queens</option>
+        <option value="6">6 Queens</option>
+        <option value="7">7 Queens</option>
+        <option value="8" selected>8 Queens</option>
+        <option value="10">10 Queens</option>
+        <option value="12">12 Queens</option>
+      </select>
+      <button class="btn btn-primary" id="solve-btn" onclick="solveNQueens()">▶ Solve</button>
+      <button class="btn btn-secondary" onclick="showAllSolutions()">📋 All Solutions</button>
+      <button class="btn btn-danger" onclick="resetBoard()">🗑 Clear Queens</button>
+      <button class="btn btn-secondary" onclick="resetBoard()">↺ Reset</button>
+      <div class="speed-control">
+        <span>Speed:</span>
+        <input type="range" id="speed-slider" min="1" max="10" value="5">
+        <span id="speed-label">5x</span>
+      </div>
+    </div>
+
+    <div class="content-layout">
+      <div>
+        <div class="status-bar" id="status-bar">
+          <span>🟢</span> Click on cells to place queens, then click Solve. Or just click Solve for auto-solve.
+        </div>
+
+        <div class="chessboard" id="chessboard"></div>
+
+        <div id="step-display" style="text-align: center; margin-top: var(--space-lg);">
+          <span style="font-size: 0.85rem; color: var(--text-secondary);" id="step-counter"></span>
+        </div>
+
+        <!-- All Solutions Display -->
+        <div id="solutions-container" style="display:none; margin-top: var(--space-xl);">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: var(--space-md);">All Solutions</h3>
+          <div id="solutions-grid" style="display: flex; flex-wrap: wrap; gap: var(--space-md);"></div>
+        </div>
+      </div>
+
+      <div class="sidebar flex-col">
+        <div class="glass-panel">
+          <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: var(--space-lg);">📊 Stats</h3>
+          <div class="stats-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="stat-item">
+              <div class="stat-value" id="stat-steps">—</div>
+              <div class="stat-label">Steps</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="stat-backtracks">—</div>
+              <div class="stat-label">Backtracks</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="stat-solutions">—</div>
+              <div class="stat-label">Solutions</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="stat-time">—</div>
+              <div class="stat-label">Time (ms)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <h3 style="font-size: 0.95rem; font-weight: 700; margin-bottom: var(--space-md);">ℹ️ How It Works</h3>
+          <div style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;">
+            <strong>Backtracking Algorithm:</strong><br>
+            1. Place a queen in the next row<br>
+            2. Check if it's safe (no conflicts)<br>
+            3. If safe, move to the next row<br>
+            4. If no safe position, <em>backtrack</em> to the previous row and try the next column<br><br>
+            <strong>Constraints (CSP):</strong><br>
+            • No two queens in the same row<br>
+            • No two queens in the same column<br>
+            • No two queens on the same diagonal
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>AI Algorithm Visualizer — N-Queens Solver Module</p>
+    </div>
+  </footer>
+
+  <script src="../js/nqueens.js"></script>
+</body>
+</html>
